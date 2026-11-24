@@ -82,7 +82,7 @@ for key, name in LABEL:
 gl = ["GLORYS12", "--", "--", "--"] + ["%.3f" % A[p]["glorys"] for p in PER] + ["%.3f" % C[p]["glorys"] for p in PER]
 tex = r"""\begin{table*}[t]
 \centering
-\caption{Pooled RMSE ($^\circ$C) on the deep set. Argo columns use all matched profile-depth values at 5--1000~m ($%d$, $%d$ and $%d$ values in Tests~A--C), so their magnitude is not comparable with the GLORYS columns. Corrected: one constant per depth fitted on validation-window Argo; the corrected GLORYS12 row has its own constants. Argo is not independent of GLORYS12. Bold: best learned model per column.}
+\caption{Pooled RMSE ($^\circ$C) on the deep set. Argo columns use all matched profile-depth values at 5--1000~m ($%s$, $%s$ and $%s$ values in Tests~A--C), so their magnitude is not comparable with the GLORYS columns. Corrected: one constant per depth fitted on validation-window Argo; the corrected GLORYS12 row has its own constants. Argo is not independent of GLORYS12. Bold: best learned model per column.}
 \label{tab:main}
 \begin{tabular}{@{}lccccccccc@{}}
 \hline
@@ -90,7 +90,7 @@ tex = r"""\begin{table*}[t]
 \cline{2-4}\cline{5-7}\cline{8-10}
 Model & A & B & C & A & B & C & A & B & C \\
 \hline
-""" % tuple(NROWS[p] for p in PER)
+""" % tuple(f"{NROWS[p]:,}".replace(",", "{,}") for p in PER)
 tex += "\n".join(lines[:-0 or None]) + "\n\\hline\n" + " & ".join(gl) + r" \\" + "\n\\hline\n\\end{tabular}\n\\end{table*}\n"
 open(OUT, "w").write(tex)
 print("wrote", OUT)

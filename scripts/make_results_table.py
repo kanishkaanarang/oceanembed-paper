@@ -82,11 +82,11 @@ for key, name in LABEL:
 gl = ["GLORYS12", "--", "--", "--"] + ["%.3f" % A[p]["glorys"] for p in PER] + ["%.3f" % C[p]["glorys"] for p in PER]
 tex = r"""\begin{table*}[t]
 \centering
-\caption{Pooled RMSE ($^\circ$C) on the deep set. Argo columns use all matched profile-depth values at 5--1000~m ($%s$, $%s$ and $%s$ values in Tests~A--C), so their magnitude is not comparable with the GLORYS columns. Corrected: one constant per depth fitted on validation-window Argo; the corrected GLORYS12 row has its own constants. Argo is not independent of GLORYS12. Bold: best learned model per column.}
+\caption{Pooled RMSE ($^\circ$C) on the deep set. Argo columns use all matched profile-depth values at 5--1000~m ($%s$, $%s$ and $%s$ values in Tests~A--C), so their magnitude is not comparable with the GLORYS12 columns. Corrected: one constant per depth fitted on validation-window Argo; the corrected GLORYS12 row has its own constants. Argo is not independent of GLORYS12. Bold: best learned model per column.}
 \label{tab:main}
 \begin{tabular}{@{}lccccccccc@{}}
 \hline
- & \multicolumn{3}{c}{vs GLORYS} & \multicolumn{3}{c}{vs Argo, raw} & \multicolumn{3}{c}{vs Argo, corrected} \\
+ & \multicolumn{3}{c}{vs GLORYS12} & \multicolumn{3}{c}{vs Argo, raw} & \multicolumn{3}{c}{vs Argo, corrected} \\
 \cline{2-4}\cline{5-7}\cline{8-10}
 Model & A & B & C & A & B & C & A & B & C \\
 \hline
